@@ -200,7 +200,9 @@ It can be useful to override the value of both simple and complex variables.
 For example, we could include a file of defaults and then reassign only
 those that change from the default. This would benefit the economy and maintainability of complex configurations.
 
-For simple values it is sufficient to reassign the value. For complex variables, the branch must be "pruned" before redefining its structure: this is done by assigning the special value ```@``` to the complex variable: 
+For simple values it is sufficient to reassign the new string. 
+
+For complex variables, the branch must be "pruned" before redefining its structure: this is done by assigning the special value ```@``` to the complex variable: 
 
 ```
 hooman
@@ -297,7 +299,7 @@ hooman
                 description
                 sublevels ...
                     id *
-                        description
+                        description unknown
                         sublevels
 
 root
@@ -321,6 +323,12 @@ root
 ```
 
 When the variable ```sublevels```, followed by the triple dot ```...``` is repeated in its sub-document, this indicates that the constraint must be applied recursively.
+
+You can declare default values in the ```hooman/syntax/structure``` section by adding it to the 
+right of the variable name.
+
+In the previous example, the ```description unknown``` assignment is replicated under each node ```sublevels/*```; 
+if, later, type were explicitly reassigned, the variable would assume the new explicit value. 
 
 ### Constraints on simple values
 
@@ -412,12 +420,6 @@ hooman
         ...
 ```
 
-
-You can declare default values in the ```hooman/syntax/structure``` section by adding it to the 
-right of the variable name.
-
-In the previous example, the ```type string``` assignment is replicated under each node ```fields/*```; 
-if, later, type were explicitly reassigned, the variable would assume the new explicit value: 
-```name``` has *type = string*, ```amount``` has *type = number*, ```tradedate``` has *type = date*. 
+### Assignment rules
 
 
