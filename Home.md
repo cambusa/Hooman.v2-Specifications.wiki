@@ -76,7 +76,7 @@ chapter
     >>
 ```
 
-### Comments
+### Remarks
 
 A line starting with three asterisks ```***``` will be ignored by the parser: this will allow you to comment on parts of the document with explanatory notes:
 
@@ -251,11 +251,11 @@ company
 
 ### Custom syntax
 
-It is possible to define an object language by imposing constraints on both complex values (structure constraints) and simple values (validation of strings using regular expressions).
+It is possible to define an object language by imposing constraints on both complex values (structure constraints) and simple values (string validation using regular expressions and javascript assignment rules).
 
 ### Constraints on complex values
 
-Starting with the path ```hooman/syntax/structure``` everything that follows, as a sub-document, provides a template that must be respected by all nodes outside the hooman branch.
+Below ```hooman/syntax/structure``` path you can write the subdocument which is a mandatory template for what is outside the "hooman" branch.
 
 ```
 hooman 
@@ -282,11 +282,7 @@ company
             name Emmy Noether
 ```
 
-The exclamation point ```!``` Following a variable tells the parser that the variable
-it must be present together with the specified path.
-
-If a path can be multiple due to the operators ```*``` and ```...```, defined below,
-mandatory only occurs for existing branches.
+The exclamation point ```!``` after the identifier means that the variable is mandatory if the branch exists.
 
 The asterisk ```*``` allows flexibility in assigning the name of a variable: in the example shown, instead of id we can put numbers or names; this is indispensable in case of enumerations.
 
@@ -324,19 +320,20 @@ root
                     description sublevel 2.3
 ```
 
-When the variable ```sublevels```, followed by the triple dot ```...``` is repeated in its sub-document, this indicates to the parser that the constraint must be applied recursively.
+When the variable ```sublevels```, followed by the triple dot ```...``` is repeated in its sub-document, this indicates that the constraint must be applied recursively.
 
 ### Constraints on simple values
 
-Starting from the path ```hooman/syntax/rules```, rules that bind string values ​​can be listed. A rule consists of pre-conditions followed by post-conditions separated by the arrow symbol ```==>```.
+Below ```hooman/syntax/rules``` path you can list the rules on simple values. 
+A rule consists of pre-conditions followed by post-conditions separated by the arrow symbol ```==>```.
 
 A condition is a name-value pair in which the value is a regular expression: a string satisfies the condition if it is captured entirely by the regex.
 
-The names of the pre-conditions must be names of variables in the branch that is about to be validated.
+The names of the pre-conditions must be identifiers in the branch that is about to be validated.
 
-A rule is triggered if all pre-conditions are met. A rule with no preconditions is always active.
+A rule is triggered if all pre-conditions are met. A rule with no pre-conditions is always active when the post-condition variable occurs.
 
-If a rule is active, then all post-conditions must be met.
+If a rule is active, then all post-conditions must be satisfied.
 
 In the following example, the ```type``` variable can only take the values ​​```string```, ```number``` and ```date```.
 
@@ -363,7 +360,7 @@ hooman
             +
                 type date
                 ==>
-                value {(\d{4})-(\d{2})-(\d{2})}
+                value (\d{4})-(\d{2})-(\d{2})
 
 fields
     name
@@ -378,14 +375,48 @@ fields
         value 2021-03-14
 ```
 
-The curly brackets surrounding the regex to recognize dates, ```{(\ d {4}) - (\ d {2}) - (\ d {2})}```, 
-tell the parser that the three elements captured by the brackets must be year, month, day of a valid date: 
-for example, ```2021-03-32``` would raise an exception.
+In this case, a weak validation of the date is obtained: July 38 would be considered valid!
+
+For strong validation of the date, you can use the guillemots tag:
+
+```
+hooman 
+    version 2
+    syntax
+        ...
+            +
+                type date
+                ==>
+                value 
+                    <<date[ymd]
+                        (\d{4})-(\d{2})-(\d{2})
+                    >>
+        ...
+```
+
+You can also use the guillemots tag to inform of the numeric type to the recipient of the document:
+
+
+```
+hooman 
+    version 2
+    syntax
+        ...
+            +
+                type number
+                ==>
+                value 
+                    <<number[.]
+                        \d+(\.\d+)?
+                    >>
+        ...
+```
+
 
 You can declare default values in the ```hooman/syntax/structure``` section by adding it to the 
 right of the variable name.
 
-In the previous example, ```type string``` causes the assignment under each ```fields/*``` node to be replicated; 
+In the previous example, the ```type string``` assignment is replicated under each node ```fields/*```; 
 if, later, type were explicitly reassigned, the variable would assume the new explicit value: 
 ```name``` has *type = string*, ```amount``` has *type = number*, ```tradedate``` has *type = date*. 
 
