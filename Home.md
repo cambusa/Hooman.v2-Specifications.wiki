@@ -1,36 +1,37 @@
-## Hooman meta-language specification
+## Hooman metalanguage specification - Version 2
 
 __License: Creative Commons Zero v1.0 Universal__
 
-Hooman is a metalanguage with which it is possible to represent data in a hierarchical way similar to XML, JSON and YAML.
+Hooman is a metalanguage for which it's possible to represent data in a hierarchical way similar to XML, JSON and YAML.
 
-Hooman is deliberately devoid of any syntactic tinsel and the hierarchy is expressed through indentations as for Python: 
-with this we wanted to create a highly human-writable format. 
-You must not use "equal" for the assignment, the values must not be enclosed in quotation marks 
-and you must not open and close parentheses or marks. Blank lines or lines containing only spaces and tabs are ignored. 
+Hooman is deliberately devoid of any syntactic tinsel and the hierarchy is expressed through indentations as in Python: 
+this makes the language highly human-writable. 
+You don't have to use "equal" for the assignment; values don't have to be enclosed in quotation marks; 
+you don't have to open and close brackets or tags; blank lines are ignored. 
 
 ### Variables
 
-A **variable** is represented by the first word from the left - consisting of letters of the English alphabet, 
-digits and underscores - which is encountered on a line of the document, after spaces and / or tabs.
+A **variable** identifier is the first word from the left in a line - consisting of English letters, 
+digits and underscores - which occurs after spaces or tabs.
 
-The parser must not distinguish between lowercase and uppercase characters.
+The language is case insensitive.
 
 By default, a tabulator equals four spaces, but you can use a different number of spaces for indentation: 
-the important thing is that the choice is consistent throughout the entire document. 
-The first indentation with spaces is taken as a reference to establish equivalence with a tabulation character. 
+what's important is that the choice be consistent throughout the whole document. 
+The first indentation is taken to establish equivalence with a tabulation character; 
+if the first indentation were obtained by means of a tabulator then the equivalence would remain four spaces per tabulator.
 
 ### Values
 
 A **value** assigned to a variable can be of two types:
 
-* a **simple** value, consisting of the string following a variable on the same line, trimmed with spaces and tabs.
+* a **simple** value, consisting of the string following a variable on the same line (with leading and/or trailing spaces and tabs removed).
 
 * a **complex** value, consisting of the sub-document underlying the variable and indented by a tabulation.
 
-There are no other simple types outside of strings, but, as we will see, it is possible to define 
-any type of data using syntactic rules.
-If we want to assign a simple but multi-line value to a variable, we can use the guillemot (```<<``` ... ```>>```).
+Simple values are just strings, but we will see that it is possible to define custom types using syntactic rules.
+
+If you want to assign a multi-line string to a variable, we can use the guillemot notation (```<<``` ... ```>>```).
 
 Let's take a first simple example of a hooman document. 
 
@@ -60,26 +61,24 @@ company
 
 Note that the recommended style for variables is to use only lowercase characters to avoid unnecessary key presses.
 
-In the example, ```company```, ```employees```, ```1``` and ```2``` are complex variables, 
-while ```name``` and ```info``` are simple variables.
+In this example, ```company```, ```employees```, ```1``` and ```2``` are complex variables, 
+whereas ```name``` and ```info``` are simple variables.
 
-The syntax provides for the possibility of assigning a mark to the guillemots in order to inform the 
-user of the document about the format of the underlying string.
+You can tag the guillemots in order to inform about the format of the underlying string.
 
-For example, we could write:
+For example, you could write:
 
 ```
 chapter 
     <<latex
         $\int{\frac{Mx+N}{p(x)}dx}=\lambda \times ln(p)+\mu 
         \times arctg\frac{p'}{\sqrt{-\Delta}}$
-    latex>>
+    >>
 ```
 
 ### Comments
 
-A line starting with three asterisks ```***``` will be ignored by the parser: this will allow us to comment on parts of the document with explanatory notes:
-
+A line starting with three asterisks ```***``` will be ignored by the parser: this will allow you to comment on parts of the document with explanatory notes:
 
 ```
 chapter 
@@ -87,12 +86,12 @@ chapter
     <<latex
         $\int{\frac{Mx+N}{p(x)}dx}=\lambda \times ln(p)+\mu 
         \times arctg\frac{p'}{\sqrt{-\Delta}}$
-    latex>>
+    >>
 ```
 
 ### Inclusions
 
-A subdocument assigned to a variable can be included from another file with the back arrow notation ```<--```.
+A subdocument assigned to a variable can be included from another file using the back arrow notation ```<--```.
 
 For example, let the following files be given: 
 
@@ -118,7 +117,7 @@ syntax
     rules
 ```
 
-The second file will be incorporated into the first by the parser obtaining, in fact, the equivalent of the following document: 
+The second file will be incorporated into the first obtaining the equivalent of the following document: 
 
 ```
 hooman
@@ -242,18 +241,13 @@ hooman
 
 company
     employees
-        1
+        +
             name Johann Sebastian Bach
         +
             name Emmy Noether
         +
             name Pierre Louis Moreau de Maupertuis
 ```
-
-As can be seen from the example, it is sufficient to explicitly assign only the number of the first variable:
-the next ones will be automatically reassigned by the parser.
-
-If the initial variable name was not an integer, the parser would raise an exception.
 
 ### Custom syntax
 
