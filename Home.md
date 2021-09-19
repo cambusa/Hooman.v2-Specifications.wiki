@@ -4,7 +4,7 @@ __Creator: Rodolfo Calzetti__
 
 __License: Creative Commons Zero v1.0 Universal__
 
-Hooman is a metalanguage for which it's possible to represent data in a hierarchical way similar to XML, JSON and YAML.
+Hooman is a metalanguage that allows you to represent data in a hierarchical way as in XML, JSON and YAML.
 
 Hooman is deliberately devoid of any syntactic tinsel and the hierarchy is expressed through indentations as in Python: 
 this makes the language highly human-writable. 
