@@ -1,4 +1,6 @@
-## Hooman metalanguage specification - Version 2
+# Hooman metalanguage specification - Version 2
+
+__Creator: Rodolfo Calzetti__
 
 __License: Creative Commons Zero v1.0 Universal__
 
@@ -9,7 +11,7 @@ this makes the language highly human-writable.
 You don't have to use "equal" for the assignment; values don't have to be enclosed in quotation marks; 
 you don't have to open and close brackets or tags; blank lines are ignored. 
 
-### Variables
+## Variables
 
 A **variable** identifier is the first word from the left in a line - consisting of English letters, 
 digits and underscores - which occurs after spaces or tabs.
@@ -21,7 +23,7 @@ what's important is that the choice be consistent throughout the whole document.
 The first indentation is taken to establish equivalence with a tabulation character; 
 if the first indentation were obtained by means of a tabulator then the equivalence would remain four spaces per tabulator.
 
-### Values
+## Values
 
 A **value** assigned to a variable can be of two types:
 
@@ -76,7 +78,7 @@ chapter
     >>
 ```
 
-### Remarks
+## Remarks
 
 A line starting with three asterisks ```***``` will be ignored by the parser: this will allow you to comment on parts of the document with explanatory notes:
 
@@ -89,7 +91,7 @@ chapter
     >>
 ```
 
-### Inclusions
+## Inclusions
 
 A subdocument assigned to a variable can be included from another file using the back arrow notation ```<--```.
 
@@ -193,7 +195,7 @@ allows the developer to intercept, block and overwrite the inclusion of the file
 the parameter passed as a file path can be reinterpreted as a key
 to propose some text to include. Typically, the text could be read from a database. 
 
-### Redefinition of variables
+## Redefinition of variables
 
 It can be useful to override the value of both simple and complex variables.
 
@@ -251,7 +253,7 @@ company
             name Pierre Louis Moreau de Maupertuis
 ```
 
-### Custom syntax
+## Custom syntax
 
 It is possible to define an object language by imposing constraints on both complex values (structure constraints) and simple values (string validation using regular expressions and javascript assignment rules).
 
@@ -420,7 +422,7 @@ hooman
         ...
 ```
 
-### Assignment rules
+## Assignment rules
 
 You can use rules to assign values, not just to validate them. 
 If the post-condition was a javascript formula, indicated by the "js" tag, then this formula will be used to value the occurrences of the variable in the document:
@@ -499,4 +501,54 @@ hooman
                 >>
             ...
 ```
+
+## Security
+
+The Hooman v2 specifications include some features to ensure security when a multi-document 
+is written by multiple authors with different levels of clearance.
+
+### Classifier
+
+
+
+```
+hooman 
+    version 2
+    classifier masterdata
+    syntax
+        structure
+            ...
+```
+
+
+### Modules
+
+```
+hooman 
+    version 2
+    classifier invoice
+    syntax
+        structure
+            ...
+        rules
+            ...
+        modules
+	    syntax
+            masterdata
+			
+```
+
+
+
+### Locked
+
+```
+hooman 
+    version 2
+    locked
+    syntax
+        structure
+            ...
+```
+
 
