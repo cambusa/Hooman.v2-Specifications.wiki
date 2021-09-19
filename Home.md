@@ -33,7 +33,7 @@ Simple values are just strings, but we will see that it is possible to define cu
 
 If you want to assign a multi-line string to a variable, we can use the guillemot notation (```<<``` ... ```>>```).
 
-Let's take a first simple example of a hooman document. 
+Let's take a simple example of a hooman document. 
 
 ```
 hooman 
@@ -422,4 +422,81 @@ hooman
 
 ### Assignment rules
 
+You can use rules to assign values, not just to validate them. 
+If the post-condition was a javascript formula, indicated by the "js" tag, then this formula will be used to value the occurrences of the variable in the document:
+
+```
+hooman 
+    version 2
+    syntax
+        structure
+            invoice
+                items
+                    item *
+                        quantity
+                        price
+                        amount
+        rules
+            +
+                type quantity
+                ==>
+                value 
+                    <<number[.]
+                        \d+
+                    >>
+            +
+                type price
+                ==>
+                value 
+                    <<number[.]
+                        \d+(\.\d+)?
+                    >>
+            +
+                type amount
+                ==>
+                value 
+                    <<js
+                        branch.quantity * branch.price
+                    >>
+
+invoice
+    items
+        bolts
+            quantity 100
+            price    0.50
+            amount
+        screws
+            quantity 50
+            price    0.75
+            amount
+```
+
+Thus, a hooman parser can calculate the values automatically: in this case it will calculate the "amount" variable.
+
+To write the formula, some useful items are available:
+* ```hoo```: a JSON containing the whole document (except the hooman branch);
+* ```branch```: a JSON containing the siblings of the current variable;
+* ```self```: the variable itself;
+* ```path```: an array with the path from ```hoo``` (excluded) to ```branch```.
+
+There's a "library" section for collect javascript functions useful to assignment rules:
+
+
+```
+hooman 
+    version 2
+    syntax
+        structure
+            ...
+        rules
+            ...
+        library
+            +
+                <<js
+                    function doubleUp(x){
+                        return 2 * x;
+                    }
+                >>
+            ...
+```
 
