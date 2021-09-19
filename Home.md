@@ -509,7 +509,8 @@ is written by multiple authors with different levels of clearance.
 
 ### Classifier
 
-
+It's possible to specify an identifier that classifies the document as belonging 
+to a typology using the variable placed as child of ```hooman```:
 
 ```
 hooman 
@@ -522,6 +523,9 @@ hooman
 
 
 ### Modules
+
+In the ```syntax``` section, using the ```modules``` variable, you can list 
+the file classifiers that you want to be included in the main document:
 
 ```
 hooman 
@@ -539,8 +543,9 @@ hooman
 ```
 
 
-
 ### Locked
+
+Usually the value of a variable can be overwritten. If you want to prevent data included by another file from being modified, you can use the variable ```locked``` in the included file; a write access by another document, main or secondary, raises an access violation exception:
 
 ```
 hooman 
